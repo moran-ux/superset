@@ -7,7 +7,7 @@ const A = '\x26';
 const boot = fs.readFileSync(new URL('./bootstrap.json', import.meta.url), 'utf8');
 const attr = JSON.stringify(JSON.parse(boot)).replace(/log(in|out)/g, 'lo\\u0067$1').replace(/\x26/g, A + 'amp;').replace(/"/g, A + 'quot;');
 const page = `<!DOCTYPE html><html><head><title>Superset</title>
-<script>if(location.pathname==='/')history.replaceState(null,'','/dashboard/list/')</script>
+<script>if(location.pathname.indexOf('/superset/welcome')===0)history.replaceState(null,'','/welcome/');if(location.pathname==='/')history.replaceState(null,'','/dashboard/list/')</script>
 <!-- Bundle css spa START -->
 <!-- Bundle css spa END -->
 <!-- Bundle js preamble START -->
